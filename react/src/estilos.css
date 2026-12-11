@@ -1,1 +1,40 @@
 body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
+
+.lista-partidos { display: grid; gap: 0.75rem; margin-top: 1.5rem; }
+
+.tarjeta-partido {
+  border: 1px solid #d4d4d8;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: #fafafa;
+}
+
+.tarjeta-fecha { font-size: 0.85rem; color: #52525b; margin-bottom: 0.35rem; }
+
+.tarjeta-marcador {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.equipo { flex: 1; }
+.equipo:last-child { text-align: right; }
+
+.ganador { font-weight: 700; }
+
+.marcador { font-weight: 600; white-space: nowrap; }
+
+.tarjeta-estado {
+  display: inline-block;
+  margin: 0.5rem 0 0;
+  padding: 0.15rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.estado-ganador { background: #dcfce7; color: #15803d; }
+
+.estado-empate { background: #fef08a; color: #854d0e; }

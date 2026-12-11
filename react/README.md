@@ -10,3 +10,10 @@
 El pedido está incompleto a propósito: descubrí qué falta decidir.
 
 Probar a mano: `npm run dev`
+
+## Implementación
+
+- `src/components/TarjetaPartido.tsx` muestra cada partido en un `<article>` con fecha, equipos resueltos desde `equipos.json` (con fallback al `id`), marcador y estado (`Ganó <equipo>` en verde, `Empate` en amarillo o `Sin jugar` cuando faltan goles).
+- `src/App.tsx` lista las tarjetas debajo de `ListaEquipos` en la sección **Partidos**.
+- Tests unitarios: `npm test` (`src/components/TarjetaPartido.test.tsx`).
+- Tests E2E: `npm run e2e` (`e2e/partidos.spec.ts`).
