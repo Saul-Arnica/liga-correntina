@@ -1,0 +1,18 @@
+# Revisión: `dotnet/specs/resultados-y-partidos`
+
+- **Historias de usuario:** **HU-1** cumplida (`HU1_cargar_resultado_de_un_partido_lo_registra_en_memoria`, E2E) y **HU-2** cumplida (`HU2_consultar_partidos_de_un_equipo_muestra_el_nuevo_resultado_ordenado`, E2E) en `PartidosTests.cs`.
+- **Criterios de aceptación:** **CA-1** (`CA1_crea_un_partido_valido_y_devuelve_201`), **CA-2** (`CA2_devuelve_400_con_error_si_los_datos_son_invalidos`), **CA-3** (`CA3_devuelve_partidos_de_un_equipo_ordenados_por_fecha_e_id`) y **CA-4** (`CA4_devuelve_404_con_error_si_el_equipo_no_existe`) todos cumplidos.
+- **T3 y `tasks.md`:** T1 a T5 (incluida **T3** prueba humana) marcadas `[x]` y coherentes con lo entregado (`Program.cs`, `PartidosTests.cs`, `dotnet/README.md` y `spec.md` en estado `implementada`; sin historial git no es verificable la cronología T3→T4).
+- **Límites (`general.md` / `dotnet.md`):** Cumple todos: `Program.cs` 117/150 líneas (endpoints 1, 9 y 7/15; funciones 2–12/20; ≤1 parámetro/3; anidamiento ≤1/2); `PartidosTests.cs` 121/200 líneas (clase 114/120; tests 11–13/20; 0 `if`/`for`, `WebApplicationFactory` aislado por test).
+- **Estándares (`general.md` / `dotnet.md`):** Cumple nombres, constantes en español, `record` inmutables, `int?`, sin NuGet nuevos y errores de dominio 400/404 en `{"error": "..."}`. Desviaciones: (1) `Program.cs` concentra modelos, lógica y endpoints en vez de `Modelos/`/`Endpoints/` (justificado en `plan.md` por `dotnet/README.md` y regla de 1 archivo); (2) hay 2 E2E (según T4) frente a 1 E2E por tarea indicado en `general.md`/`dotnet/README.md`; (3) body vacío o JSON/tipo inválido en `POST /partidos` falla en model binding con 400 sin `{"error": "..."}`.
+- **Casos borde sin test:** `POST /partidos` con goles `0-0`, `fecha < 0`, `local`/`visitante` nulos o vacíos, JSON malformado/body vacío y múltiples `POST` consecutivos (IDs 13, 14...); en el unitario `CA3` no se prueba desempate por `id` en misma `fecha` (solo cubierto en E2E `HU2`).
+- **Código ad-hoc para tests:** Ninguno (solo `public partial class Program;` estándar ya requerido por `WebApplicationFactory<Program>`).
+- **Fuera de alcance:** Ninguno; sin cambios en `EquiposTests.cs` ni dependencias en `.csproj` (nota menor: el header `Location` del `201` apunta a `/partidos/{id}`, ruta `GET` inexistente).
+- **Veredicto:** **Aprobada con observaciones menores** (opcional: devolver `{"error": "..."}` ante 400 de deserialización/JSON inválido y sumar tests de `0-0`, `fecha < 0` y equipos vacíos).
+
+---
+
+## Comentarios para la clase
+
+- **Tiempo total:** la sesión completa llevó **~59 minutos** (`12:20` a `13:19`), incluyendo aprender y crear el fork público en GitHub desde cero, configurar el remoto `origin`, editar `docs/estandares/dotnet.md` y pushearlo, recorrer todo el flujo SDD con las 3 pausas humanas, probar la API manualmente y correr la revisión final. El flujo `sdd-mini` propiamente dicho (del Grill al cierre T5) tomó **~28 minutos** en tiempo reloj —contando las pausas humanas y la prueba manual en dos terminales— con solo **~2–3 minutos** de ejecución efectiva del agente (dentro del límite de 5 minutos).
+- **Sobre Saúl:** arrancó preguntó cada duda sin saltear pasos, definió un estándar propio útil (`400`/`404` siempre con JSON `{"error": "..."}`), manejó sus propios commits y respetó con disciplina todas las pausas del método (aprobación de spec y prueba humana T3 antes de escribir los E2E). Gran actitud para aprender el flujo completo en lugar de "vibecodear" a ciegas.
