@@ -31,6 +31,9 @@ src/
 - El componente recibe datos por props; no hace `fetch` directo (eso va en un hook).
 - Lógica pura (cálculos) fuera del componente, en funciones testeables.
 - Sin estado global ni librerías nuevas.
+- Partidos sin jugar ('null') se mostraran con texto explicito en español, nunca vacíos ni 'null'.
+- Sin estilos inline ('style={{ ... }}'); usar clases CSS.
+- Usar HTML semántico ('<article>' , '<section>' , '<header>', etc.) en lugar de '<div>' genéricamente.
 
 ## Límites propios
 
