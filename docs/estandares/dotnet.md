@@ -4,18 +4,18 @@ Stack: ASP.NET Core 10, xUnit. Además de [general.md](general.md).
 
 ## Nombres
 
-| Qué | Formato | Ejemplo |
-|---|---|---|
-| Clases, records, métodos | `PascalCase` | `CalculadoraTabla` |
-| Archivo | un tipo público = un archivo, mismo nombre | `Equipo.cs` |
-| Variables locales y parámetros | `camelCase` | `golesLocal` |
-| Campos privados | `_camelCase` | `_equipos` |
-| Interfaces | `IPascalCase` | `IRepositorioEquipos` |
-| Constantes | `PascalCase` | `MaxEquipos` |
-| Métodos async | sufijo `Async` | `ObtenerEquiposAsync` |
-| Tests (clase) | `<Tema>Tests` | `EquiposTests` |
-| Tests (método) | `Frase_con_guiones_bajos` con ID | `CA1_devuelve_los_8_equipos` |
-| Rutas | plural, minúscula | `/equipos` |
+| Qué                            | Formato                                    | Ejemplo                      |
+| ------------------------------ | ------------------------------------------ | ---------------------------- |
+| Clases, records, métodos       | `PascalCase`                               | `CalculadoraTabla`           |
+| Archivo                        | un tipo público = un archivo, mismo nombre | `Equipo.cs`                  |
+| Variables locales y parámetros | `camelCase`                                | `golesLocal`                 |
+| Campos privados                | `_camelCase`                               | `_equipos`                   |
+| Interfaces                     | `IPascalCase`                              | `IRepositorioEquipos`        |
+| Constantes                     | `PascalCase`                               | `MaxEquipos`                 |
+| Métodos async                  | sufijo `Async`                             | `ObtenerEquiposAsync`        |
+| Tests (clase)                  | `<Tema>Tests`                              | `EquiposTests`               |
+| Tests (método)                 | `Frase_con_guiones_bajos` con ID           | `CA1_devuelve_los_8_equipos` |
+| Rutas                          | plural, minúscula                          | `/equipos`                   |
 
 ## Arquitectura
 
@@ -32,6 +32,7 @@ tests/Liga.Api.Tests/
 - Modelos como `record` inmutables.
 - Nullable activo: `int?` para goles de partidos sin jugar, nunca `-1`.
 - Sin dependencias NuGet nuevas.
+-  Errores '400' y '404' devuelven siempre JSON '{"error": "el error en español"}'
 
 ## Límites propios
 
